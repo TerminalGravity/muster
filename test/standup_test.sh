@@ -15,4 +15,7 @@ assert_eq "1" "$([ -f "$XDG_STATE_HOME/muster/state.env" ] && echo 1 || echo 0)"
 # the clean repo counts as green (>=1)
 g=$(grep '^REPOS_GREEN=' "$XDG_STATE_HOME/muster/state.env" | cut -d= -f2)
 assert_eq "1" "$([ "${g:-0}" -ge 1 ] && echo 1 || echo 0)" "clean repo counts as green ($g)"
+# empty REPO_ROOTS under nounset must not crash
+rc=$(bash -uc ". '$DIR/../lib/config.sh'; . '$DIR/../lib/platform.sh'; . '$DIR/../lib/render.sh'; . '$DIR/../lib/standup.sh'; REPO_ROOTS=(); run_standup emit >/dev/null 2>&1; echo \$?")
+assert_eq "0" "$rc" "empty REPO_ROOTS under set -u does not crash"
 finish

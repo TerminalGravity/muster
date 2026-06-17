@@ -27,7 +27,8 @@ run_standup() {  # mode: full | quiet | emit
   }
 
   local root repo
-  for root in "${REPO_ROOTS[@]}"; do
+  for root in "${REPO_ROOTS[@]:-}"; do
+    [ -n "$root" ] || continue
     [ -d "$root" ] || continue
     for repo in "$root"/*/; do
       [ -d "${repo}.git" ] && _scan_repo "${repo%/}"
