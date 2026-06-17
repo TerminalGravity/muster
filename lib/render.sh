@@ -167,9 +167,9 @@ render_card() {
   _perf_geometry
 
   # Title (drop timestamp in narrow tier to keep the border intact)
-  local title="Performance"
+  local title="${MUSTER_TITLE:-Performance}"
   if [ "$TIER" != "narrow" ] && [ -n "$TS" ]; then
-    title="Performance $(printf '\xc2\xb7') $TS"   # middot
+    title="$title $(printf '\xc2\xb7') $TS"
   fi
   box_top "$title" "${#title}"
 
