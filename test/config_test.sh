@@ -26,4 +26,10 @@ unset MUSTER_THEME
 . "$DIR/../lib/config.sh"
 assert_contains "$XDG_STATE_HOME" "$STATE_DIR" "STATE_DIR under XDG_STATE_HOME"
 
+# reset and test MUSTER_MAX_WIDTH env overrides file
+unset THEME ICONS MUSTER_MAX_WIDTH STATE_DIR STANDUP_DIR
+printf 'MUSTER_MAX_WIDTH=70\n' > "$XDG_CONFIG_HOME/muster/config.sh"
+( MUSTER_MAX_WIDTH=120; export MUSTER_MAX_WIDTH; . "$DIR/../lib/config.sh"
+  assert_eq "120" "$MUSTER_MAX_WIDTH" "MUSTER_MAX_WIDTH env overrides file" )
+
 finish

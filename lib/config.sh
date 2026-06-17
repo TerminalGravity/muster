@@ -2,6 +2,9 @@
 _cfg_home="${XDG_CONFIG_HOME:-$HOME/.config}/muster"
 _state_home="${XDG_STATE_HOME:-$HOME/.local/state}/muster"
 
+# --- capture env values before defaults clobber them ---
+_env_max_width="${MUSTER_MAX_WIDTH:-}"
+
 # --- defaults ---
 REPO_ROOTS=( "$HOME/Developer" "$HOME/Projects" )
 MUSTER_HOSTS=( )                      # SSH aliases for `muster --all`; localhost implicit
@@ -23,6 +26,6 @@ MUSTER_MAX_WIDTH=60
 # --- env wins (read MUSTER_*, fall back to legacy PERF_* for one release) ---
 THEME="${MUSTER_THEME:-${PERF_THEME:-$THEME}}"
 ICONS="${MUSTER_ICONS:-${PERF_ICONS:-$ICONS}}"
-MUSTER_MAX_WIDTH="${MUSTER_MAX_WIDTH_ENV:-${PERF_MAX_WIDTH:-$MUSTER_MAX_WIDTH}}"
+MUSTER_MAX_WIDTH="${_env_max_width:-${PERF_MAX_WIDTH:-$MUSTER_MAX_WIDTH}}"
 
 mkdir -p "$STATE_DIR" "$STANDUP_DIR" 2>/dev/null || true
