@@ -1,0 +1,7 @@
+# local runtime state (never committed)
+*.env
+state.env
+summary.txt
+standup/
+remote/
+.DS_Store
