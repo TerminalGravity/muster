@@ -1,0 +1,9 @@
+{
+  "name": "muster",
+  "version": "1.0.0",
+  "description": "Dev standup card for your terminal: git hygiene, machine health, focus.",
+  "author": "Jack Felke",
+  "license": "MIT",
+  "homepage": "https://github.com/TerminalGravity/muster",
+  "keywords": ["statusline", "standup", "productivity", "git", "tui"]
+}
