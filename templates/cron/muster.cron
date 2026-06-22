@@ -1,0 +1,3 @@
+# muster scheduling (Linux). Install with: crontab templates/cron/muster.cron
+0 8 * * *  /bin/sh -lc 'muster standup'
+0 9 * * 0  /bin/sh -lc 'muster weekly'

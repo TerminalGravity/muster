@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# muster — dev standup card. CLI dispatcher.
+set -uo pipefail
+SELF="$(cd "$(dirname "$0")" && pwd)"
+LIB="$SELF/../lib"; [ -d "$LIB" ] || LIB="$SELF/lib"
+. "$LIB/config.sh"; . "$LIB/platform.sh"; . "$LIB/render.sh"
+. "$LIB/standup.sh"; . "$LIB/weekly.sh"; . "$LIB/remote.sh"
+MUSTER_VERSION="1.0.0"
+
+usage() { cat >&2 <<EOF
+muster — dev standup card
+  muster [card]        render the cached card (scan if missing)
+  muster standup       full scan: card + note + notify
+  muster refresh       rescan quietly (update cache)
+  muster weekly [--dry-run]   maintenance
+  muster emit          print machine-readable state (remote endpoint)
+  muster hosts         list configured remote hosts
+  muster --host H      render host H's card over SSH
+  muster --all         render localhost + all configured hosts
+  muster version
+Flags: --theme T  --icons nerd|ascii  --no-color
+EOF
+}
+
+cmd="${1:-card}"
+case "$cmd" in
+  --host)     shift; remote_render_host "${1:?host required}"; exit 0 ;;
+  --all)      remote_all; exit 0 ;;
+  --theme)    shift; export MUSTER_THEME="${1:?}"; shift; exec "$0" "${@:-card}" ;;
+  --icons)    shift; export MUSTER_ICONS="${1:?}"; shift; exec "$0" "${@:-card}" ;;
+  --no-color) shift; export NO_COLOR=1; exec "$0" "${@:-card}" ;;
+esac
+case "$cmd" in
+  card|"")  [ -f "$STATE_DIR/state.env" ] && render_card || run_standup quiet ;;
+  standup)  run_standup full ;;
+  refresh)  run_standup quiet ;;
+  weekly)   [ "${2:-}" = "--dry-run" ] && run_weekly dry-run || run_weekly apply ;;
+  emit)     run_standup emit ;;
+  hosts)    printf '%s\n' "localhost" "${MUSTER_HOSTS[@]:-}" | sed '/^$/d' ;;
+  version)  printf 'muster %s\n' "$MUSTER_VERSION" ;;
+  -h|--help) usage ;;
+  *)        usage; exit 2 ;;
+esac
