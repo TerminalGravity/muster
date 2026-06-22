@@ -107,6 +107,18 @@ on request.
 - Focus stats use macOS Screen Time and degrade gracefully to a neutral row on
   Linux or when unavailable. Nothing is ever deleted without `weekly`/`--purge`.
 
+## Roadmap
+
+- **v2 — config authoring.** A front door for `config.sh` instead of hand-editing:
+  `muster init` / `muster config` (interactive wizard that auto-detects repo roots
+  and prompts for hosts, theme, and thresholds), `muster config edit` (open in
+  `$EDITOR`), and `muster config check` (validate and print the effective merged
+  values from defaults → file → env).
+- **v3 — Mac companion.** A native SwiftUI menu-bar app: renders the card in a
+  dropdown on its own timer, reads Screen Time directly for more reliable focus
+  data, and fires native notifications for `standup`/`weekly`. The CLI stays the
+  source of truth — the app calls `muster emit` and renders, so they never diverge.
+
 ## License
 
 MIT © 2026 Jack Felke
